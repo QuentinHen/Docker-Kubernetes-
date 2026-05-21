@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-node-app-pod
+  labels:
+    app: my-python-app
+spec:
+  containers:
+    - name: my-node-app-container
+      image: my-python-app:latest  # Nom de l'image chargée dans Minikube
+      ports:
+        - containerPort: 3000  # Port exposé par l'application
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "200m"
+          memory: "256Mi"
